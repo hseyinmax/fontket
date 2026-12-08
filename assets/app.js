@@ -93,9 +93,12 @@
 
     const badges = $('.badges', li);
     const add = (txt, cls) => { const b = document.createElement('span'); b.className = 'badge ' + (cls || ''); b.textContent = txt; badges.appendChild(b); };
-    if (f.tr) add('Türkçe', 'tr'); else add('Türkçe eksik', 'no');
+    // In "Hepsi" the missing-Turkish note sits after Ticari serbest, in green like the rest.
+    const lateMissing = !f.tr && state.tr === 'all';
+    if (f.tr) add('Türkçe', 'tr'); else if (!lateMissing) add('Türkçe eksik', 'no');
     if (f.v) add('Değişken', 'ok');
     add('Ticari serbest', 'ok');
+    if (lateMissing) add('Türkçe eksik', 'ok');
 
     const pv = $('.preview', li);
     pv.dataset.f = f.f;
