@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Davetiye ve düğün fontları — Türkçe karakter destekli | Fontket</title>
+  <meta name="description" content="Davetiye ve düğün fontları: 17 ücretsiz font, hepsi ğ, ş, ı ve İ harflerini destekliyor. Zarif el yazıları ve klasik tırnaklı fontlar. İsimlerdeki ğ, ş ve ç harfleri de en az diğerleri kadar zarif.">
+  <link rel="canonical" href="davetiye-fontlari.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Ay%C5%9Fe%20%26Do%C4%9Fukan&display=block">
+</head>
+<body data-base="../">
+  <header class="site-head">
+    <a class="wordmark" href="../">Font<span>ket</span></a>
+    <nav>
+      <a href="../">Fontlar</a>
+      <a href="../kullanim/" class="active">Kullanım alanları</a>
+      <a href="../eslestirme/">Eşleştirme</a>
+      <a href="../#favoriler" class="fav-nav">♥ Favoriler <b id="favCount">0</b></a>
+    </nav>
+  </header>
+
+  <section class="c-hero">
+    <div class="c-copy">
+      <nav class="crumbs"><a href="./">Kullanım alanları</a><span>/</span>Davetiye ve düğün</nav>
+      <h1>Davetiye ve düğün fontları</h1>
+      <p class="lede">Zarif el yazıları ve klasik tırnaklı fontlar. İsimlerdeki ğ, ş ve ç harfleri de en az diğerleri kadar zarif.</p>
+      <ul class="tips"><li>Süslü el yazısını sadece isimlerde kullan; tarih ve adresi sade bir serif ile yaz.</li><li>El yazısı fontlarda BÜYÜK HARF ile yazma, okunmaz hale gelir.</li><li>Baskı için yazıyı biraz büyük tut; ince çizgiler kâğıtta incelir.</li></ul>
+    </div>
+    <figure class="poster" style="--fg:#6b4e2e;--bg:#fbf6ee">
+      <span class="poster-text" style="font-family:'Great Vibes',cursive;font-weight:400">Ayşe &amp; Doğukan</span>
+      <figcaption>Editörün seçimi · Great Vibes</figcaption>
+    </figure>
+  </section>
+
+  <section class="toolbar" id="toolbar">
+    <div class="tb-row">
+      <label class="field grow">
+        <span class="sr">Önizleme metni</span>
+        <input id="text" type="text" spellcheck="false" autocomplete="off" value="Ayşe &amp; Doğukan" placeholder="Kendi yazını yaz…">
+      </label>
+      <label class="field size">
+        <span class="mono-label">Boyut <output id="sizeOut">80</output></span>
+        <input id="size" type="range" min="20" max="160" value="80">
+      </label>
+      <div class="swatches" role="radiogroup" aria-label="Renkler">
+        <button type="button" data-fg="#6b4e2e" data-bg="#fbf6ee" class="on" title="Bu sayfanın renkleri"></button>
+        <button type="button" data-fg="#141413" data-bg="#f2eee6" title="Kâğıt"></button>
+        <button type="button" data-fg="#f2eee6" data-bg="#141413" title="Gece"></button>
+        <button type="button" data-fg="#ffffff" data-bg="#e8452c" title="Vermilyon"></button>
+        <label class="custom" title="Kendi rengin">
+          <input id="fg" type="color" value="#6b4e2e" aria-label="Yazı rengi">
+          <input id="bg" type="color" value="#fbf6ee" aria-label="Arka plan rengi">
+        </label>
+      </div>
+    </div>
+    <div class="tb-row second">
+      <p class="count" id="count"></p>
+      <div class="find">
+        <input id="search" class="search" type="search" placeholder="Bu listede ara…" autocomplete="off">
+        <select id="sort" aria-label="Sıralama">
+          <option value="pick">Önerilen</option>
+          <option value="pop">Popüler</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <ol class="list" id="list"></ol>
+    <div id="sentinel"></div>
+    <p class="empty" id="empty" hidden>Bu aramayla eşleşen font yok.</p>
+    <nav class="others"><h2>Diğer kullanım alanları</h2><div><a href="youtube-thumbnail-fontlari.html">YouTube thumbnail</a><a href="logo-fontlari.html">Logo</a><a href="oyun-fontlari.html">Oyun</a><a href="sosyal-medya-fontlari.html">Sosyal medya ve el yazısı</a><a href="sunum-ve-kurumsal-fontlar.html">Sunum ve kurumsal</a><a href="kod-fontlari.html">Kod ve terminal</a></div></nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="rowTpl">
+    <li class="row">
+      <div class="meta">
+        <h2 class="name"></h2>
+        <p class="sub"></p>
+        <p class="badges"></p>
+      </div>
+      <div class="preview"></div>
+      <div class="actions">
+        <button type="button" class="fav" aria-label="Favorilere ekle">♥</button>
+        <button type="button" class="copy">CSS kopyala</button>
+        <a class="open" target="_blank" rel="noopener">İndir ↗</a>
+      </div>
+    </li>
+  </template>
+
+  <footer class="site-foot">
+    <p>Fontlar <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>'tan; hepsi açık lisanslı (OFL / Apache) ve ticari kullanıma serbest. Her fontta 12 Türkçe harf tek tek kontrol edildi.</p>
+    <p class="sig">hseyinmax</p>
+  </footer>
+  <script>window.FONTKET_PAGE = {"fonts":["Great Vibes","Parisienne","Allura","Pinyon Script","Alex Brush","Sacramento","Petit Formal Script","Dancing Script","Italianno","Cormorant Garamond","Playfair Display","Cinzel","Marcellus","Gilda Display","Libre Baskerville","Bodoni Moda","Cormorant Infant"],"text":"Ayşe & Doğukan","fg":"#6b4e2e","bg":"#fbf6ee","size":80,"weight":400};</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

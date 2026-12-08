@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Font eşleştirme: başlık ve metin fontu ikilileri — Fontket</title>
+  <meta name="description" content="24 uyumlu başlık + metin font ikilisi. Türkçe karakter destekli, ücretsiz, canlı önizlemeli ve tek tıkla CSS.">
+  <link rel="canonical" href="./">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-base="../">
+  <header class="site-head">
+    <a class="wordmark" href="../">Font<span>ket</span></a>
+    <nav>
+      <a href="../">Fontlar</a>
+      <a href="../kullanim/">Kullanım alanları</a>
+      <a href="../eslestirme/" class="active">Eşleştirme</a>
+      <a href="../#favoriler" class="fav-nav">♥ Favoriler <b id="favCount">0</b></a>
+    </nav>
+  </header>
+
+  <section class="c-hero solo">
+    <div class="c-copy">
+      <p class="eyebrow">Font eşleştirme</p>
+      <h1>Hangi başlık, hangi metinle?</h1>
+      <p class="lede">24 uyumlu ikili: biri başlıkta dikkat çeker, diğeri metinde rahat okunur. Kendi başlığını ve paragrafını yaz, hepsinde aynı anda gör. Hepsi Türkçe karakter kontrolünden geçti.</p>
+    </div>
+  </section>
+
+  <section class="toolbar pair-toolbar" id="toolbar">
+    <div class="tb-row">
+      <label class="field grow">
+        <span class="mono-label">Başlık</span>
+        <input id="pairH" type="text" spellcheck="false" autocomplete="off" value="Ağaçların gölgesinde yeni bir başlangıç">
+      </label>
+      <label class="field grow">
+        <span class="mono-label">Metin</span>
+        <input id="pairB" class="small" type="text" spellcheck="false" autocomplete="off" value="Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.">
+      </label>
+    </div>
+    <div class="tb-row second">
+      <div class="chips" id="moods"><button type="button" data-m="" class="on">Tümü</button><button type="button" data-m="Editoryal">Editoryal</button><button type="button" data-m="Sıcak">Sıcak</button><button type="button" data-m="Modern">Modern</button><button type="button" data-m="Güçlü">Güçlü</button><button type="button" data-m="Klasik">Klasik</button><button type="button" data-m="Teknik">Teknik</button><button type="button" data-m="Yaratıcı">Yaratıcı</button><button type="button" data-m="Lüks">Lüks</button></div>
+      <label class="toggle">
+        <input id="pairDark" type="checkbox">
+        <span class="track"></span>
+        <span>Koyu zemin</span>
+      </label>
+    </div>
+  </section>
+
+  <main>
+    <div class="pairs" id="pairs">
+      <article class="pair" data-mood="Editoryal" data-h="Playfair Display" data-hw="700" data-hc="serif" data-hv="1" data-hws="400,500,600,700,800,900"
+               data-b="Source Sans 3" data-bc="sans" data-bv="1" data-bws="200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Editoryal</span>
+          <h2 class="pair-h" style="font-family:'Playfair Display',serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Source Sans 3',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Playfair Display</b><span>+</span><b>Source Sans 3</b></p>
+            <p class="pair-why">Yüksek kontrastlı serif başlık dikkat çeker, sakin sans metin uzun okumada yormaz.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Sıcak" data-h="Fraunces" data-hw="700" data-hc="serif" data-hv="1" data-hws="100,200,300,400,500,600,700,800,900"
+               data-b="DM Sans" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900,1000">
+        <div class="pair-sample">
+          <span class="pair-kicker">Sıcak</span>
+          <h2 class="pair-h" style="font-family:'Fraunces',serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'DM Sans',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Fraunces</b><span>+</span><b>DM Sans</b></p>
+            <p class="pair-why">Yumuşak köşeli serif samimiyet katar; DM Sans’ın geometrik sadeliği onu dengeler.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Modern" data-h="Montserrat" data-hw="800" data-hc="sans" data-hv="1" data-hws="100,200,300,400,500,600,700,800,900"
+               data-b="Merriweather" data-bc="serif" data-bv="1" data-bws="300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Modern</span>
+          <h2 class="pair-h" style="font-family:'Montserrat',sans-serif;font-weight:800">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Merriweather',serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Montserrat</b><span>+</span><b>Merriweather</b></p>
+            <p class="pair-why">Alışılmışın tersi: başlık sans, metin serif. Ekranda güçlü, okurken klasik.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Güçlü" data-h="Bebas Neue" data-hw="400" data-hc="sans" data-hv="0" data-hws="400"
+               data-b="Inter" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Güçlü</span>
+          <h2 class="pair-h" style="font-family:'Bebas Neue',sans-serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Inter',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Bebas Neue</b><span>+</span><b>Inter</b></p>
+            <p class="pair-why">Dar ve büyük harfli başlık afiş gibi bağırır; Inter her boyutta net kalır.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Klasik" data-h="DM Serif Display" data-hw="400" data-hc="serif" data-hv="0" data-hws="400"
+               data-b="DM Sans" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900,1000">
+        <div class="pair-sample">
+          <span class="pair-kicker">Klasik</span>
+          <h2 class="pair-h" style="font-family:'DM Serif Display',serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'DM Sans',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>DM Serif Display</b><span>+</span><b>DM Sans</b></p>
+            <p class="pair-why">Aynı ailenin iki kolu: oranları ortak olduğu için yan yana doğal durur.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Teknik" data-h="Space Grotesk" data-hw="700" data-hc="sans" data-hv="1" data-hws="300,400,500,600,700"
+               data-b="IBM Plex Sans" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700">
+        <div class="pair-sample">
+          <span class="pair-kicker">Teknik</span>
+          <h2 class="pair-h" style="font-family:'Space Grotesk',sans-serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'IBM Plex Sans',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Space Grotesk</b><span>+</span><b>IBM Plex Sans</b></p>
+            <p class="pair-why">Biraz tuhaf, karakterli bir grotesk başlık; mühendis titizliğinde bir metin fontu.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Yaratıcı" data-h="Syne" data-hw="800" data-hc="sans" data-hv="1" data-hws="400,500,600,700,800"
+               data-b="Manrope" data-bc="sans" data-bv="1" data-bws="200,300,400,500,600,700,800">
+        <div class="pair-sample">
+          <span class="pair-kicker">Yaratıcı</span>
+          <h2 class="pair-h" style="font-family:'Syne',sans-serif;font-weight:800">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Manrope',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Syne</b><span>+</span><b>Manrope</b></p>
+            <p class="pair-why">Syne’ın geniş, sanatsal kalın hali ajans ve portfolyo sitelerine kimlik verir.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Lüks" data-h="Cormorant Garamond" data-hw="600" data-hc="serif" data-hv="1" data-hws="300,400,500,600,700"
+               data-b="Montserrat" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Lüks</span>
+          <h2 class="pair-h" style="font-family:'Cormorant Garamond',serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Montserrat',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Cormorant Garamond</b><span>+</span><b>Montserrat</b></p>
+            <p class="pair-why">İnce ve zarif serif başlık, temiz bir sans ile modern bir lüks hissi yaratır.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Editoryal" data-h="Abril Fatface" data-hw="400" data-hc="display" data-hv="0" data-hws="400"
+               data-b="Lora" data-bc="serif" data-bv="1" data-bws="400,500,600,700">
+        <div class="pair-sample">
+          <span class="pair-kicker">Editoryal</span>
+          <h2 class="pair-h" style="font-family:'Abril Fatface',serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Lora',serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Abril Fatface</b><span>+</span><b>Lora</b></p>
+            <p class="pair-why">Dergi kapağı gibi ağır bir başlık; Lora’nın yumuşak serifi metni sıcak tutar.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Güçlü" data-h="Oswald" data-hw="600" data-hc="sans" data-hv="1" data-hws="200,300,400,500,600,700"
+               data-b="Open Sans" data-bc="sans" data-bv="1" data-bws="300,400,500,600,700,800">
+        <div class="pair-sample">
+          <span class="pair-kicker">Güçlü</span>
+          <h2 class="pair-h" style="font-family:'Oswald',sans-serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Open Sans',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Oswald</b><span>+</span><b>Open Sans</b></p>
+            <p class="pair-why">Haber sitelerinin klasiği: sıkışık başlık çok kelime sığdırır, Open Sans her yerde okunur.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Editoryal" data-h="Bricolage Grotesque" data-hw="700" data-hc="sans" data-hv="1" data-hws="200,300,400,500,600,700,800"
+               data-b="Newsreader" data-bc="serif" data-bv="1" data-bws="200,300,400,500,600,700,800">
+        <div class="pair-sample">
+          <span class="pair-kicker">Editoryal</span>
+          <h2 class="pair-h" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Newsreader',serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Bricolage Grotesque</b><span>+</span><b>Newsreader</b></p>
+            <p class="pair-why">Çağdaş, biraz kaba bir grotesk ile gazete fontunun buluşması: modern bir dergi tonu.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Modern" data-h="Unbounded" data-hw="600" data-hc="sans" data-hv="1" data-hws="200,300,400,500,600,700,800,900"
+               data-b="Figtree" data-bc="sans" data-bv="1" data-bws="300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Modern</span>
+          <h2 class="pair-h" style="font-family:'Unbounded',sans-serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Figtree',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Unbounded</b><span>+</span><b>Figtree</b></p>
+            <p class="pair-why">Geniş ve yuvarlak başlık teknoloji girişimlerine uyar; Figtree arayüzde çok rahat okunur.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Sıcak" data-h="Lobster" data-hw="400" data-hc="display" data-hv="0" data-hws="400"
+               data-b="Cabin" data-bc="sans" data-bv="1" data-bws="400,500,600,700">
+        <div class="pair-sample">
+          <span class="pair-kicker">Sıcak</span>
+          <h2 class="pair-h" style="font-family:'Lobster',serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Cabin',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Lobster</b><span>+</span><b>Cabin</b></p>
+            <p class="pair-why">Retro bir el yazısı başlık; Cabin’in sade yapısı onu fazla oyuncak olmaktan kurtarır.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Sıcak" data-h="Caveat" data-hw="700" data-hc="handwriting" data-hv="1" data-hws="400,500,600,700"
+               data-b="Nunito" data-bc="sans" data-bv="1" data-bws="200,300,400,500,600,700,800,900,1000">
+        <div class="pair-sample">
+          <span class="pair-kicker">Sıcak</span>
+          <h2 class="pair-h" style="font-family:'Caveat',cursive;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Nunito',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Caveat</b><span>+</span><b>Nunito</b></p>
+            <p class="pair-why">El yazısı başlık kişisel bir not gibi; Nunito’nun yuvarlak harfleri aynı samimiyeti sürdürür.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Güçlü" data-h="Archivo Black" data-hw="400" data-hc="sans" data-hv="0" data-hws="400"
+               data-b="Archivo" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Güçlü</span>
+          <h2 class="pair-h" style="font-family:'Archivo Black',sans-serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Archivo',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Archivo Black</b><span>+</span><b>Archivo</b></p>
+            <p class="pair-why">Aynı ailenin en kalın ve normal hali: tutarlı, sert ve çok okunaklı.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Klasik" data-h="Libre Baskerville" data-hw="700" data-hc="serif" data-hv="1" data-hws="400,500,600,700"
+               data-b="Source Sans 3" data-bc="sans" data-bv="1" data-bws="200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Klasik</span>
+          <h2 class="pair-h" style="font-family:'Libre Baskerville',serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Source Sans 3',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Libre Baskerville</b><span>+</span><b>Source Sans 3</b></p>
+            <p class="pair-why">Kitap gibi bir başlık ve tarafsız bir metin: kurumsal raporlar için güvenli seçim.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Lüks" data-h="Josefin Sans" data-hw="600" data-hc="sans" data-hv="1" data-hws="100,200,300,400,500,600,700"
+               data-b="Lora" data-bc="serif" data-bv="1" data-bws="400,500,600,700">
+        <div class="pair-sample">
+          <span class="pair-kicker">Lüks</span>
+          <h2 class="pair-h" style="font-family:'Josefin Sans',sans-serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Lora',serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Josefin Sans</b><span>+</span><b>Lora</b></p>
+            <p class="pair-why">Josefin’in geometrik, ince yapısı vintage bir zarafet taşır; Lora onu sıcak bir metinle tamamlar.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Yaratıcı" data-h="Righteous" data-hw="400" data-hc="display" data-hv="0" data-hws="400"
+               data-b="Poppins" data-bc="sans" data-bv="0" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Yaratıcı</span>
+          <h2 class="pair-h" style="font-family:'Righteous',serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Poppins',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Righteous</b><span>+</span><b>Poppins</b></p>
+            <p class="pair-why">Yuvarlak, 70’ler havasında bir başlık ve Poppins’in temiz geometrisi: enerjik ama düzenli.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Teknik" data-h="JetBrains Mono" data-hw="700" data-hc="mono" data-hv="1" data-hws="100,200,300,400,500,600,700,800"
+               data-b="Inter" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Teknik</span>
+          <h2 class="pair-h" style="font-family:'JetBrains Mono',monospace;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Inter',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>JetBrains Mono</b><span>+</span><b>Inter</b></p>
+            <p class="pair-why">Kod fontu başlık olarak geliştirici bloglarına karakter katar; metin Inter ile rahat okunur.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Lüks" data-h="Cinzel" data-hw="600" data-hc="serif" data-hv="1" data-hws="400,500,600,700,800,900"
+               data-b="Raleway" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Lüks</span>
+          <h2 class="pair-h" style="font-family:'Cinzel',serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Raleway',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Cinzel</b><span>+</span><b>Raleway</b></p>
+            <p class="pair-why">Roma yazıtlarından gelen büyük harfler; Raleway’in ince zarafeti aynı havayı sürdürür.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Modern" data-h="Rubik" data-hw="700" data-hc="sans" data-hv="1" data-hws="300,400,500,600,700,800,900"
+               data-b="Karla" data-bc="sans" data-bv="1" data-bws="200,300,400,500,600,700,800">
+        <div class="pair-sample">
+          <span class="pair-kicker">Modern</span>
+          <h2 class="pair-h" style="font-family:'Rubik',sans-serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Karla',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Rubik</b><span>+</span><b>Karla</b></p>
+            <p class="pair-why">Hafif yuvarlatılmış köşeler dostça durur; Karla metne biraz kişilik katar.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Editoryal" data-h="Instrument Serif" data-hw="400" data-hc="serif" data-hv="0" data-hws="400"
+               data-b="Inter" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Editoryal</span>
+          <h2 class="pair-h" style="font-family:'Instrument Serif',serif;font-weight:400">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Inter',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Instrument Serif</b><span>+</span><b>Inter</b></p>
+            <p class="pair-why">Sıkışık, zarif serif başlık ve nötr Inter: minimal portfolyoların favori ikilisi.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Modern" data-h="Sora" data-hw="700" data-hc="sans" data-hv="1" data-hws="100,200,300,400,500,600,700,800"
+               data-b="Work Sans" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Modern</span>
+          <h2 class="pair-h" style="font-family:'Sora',sans-serif;font-weight:700">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Work Sans',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Sora</b><span>+</span><b>Work Sans</b></p>
+            <p class="pair-why">İkisi de geniş ve açık harfli sans: sade ama soğuk olmayan bir ürün sitesi tonu.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+      <article class="pair" data-mood="Lüks" data-h="Bodoni Moda" data-hw="600" data-hc="serif" data-hv="1" data-hws="400,500,600,700,800,900"
+               data-b="Jost" data-bc="sans" data-bv="1" data-bws="100,200,300,400,500,600,700,800,900">
+        <div class="pair-sample">
+          <span class="pair-kicker">Lüks</span>
+          <h2 class="pair-h" style="font-family:'Bodoni Moda',serif;font-weight:600">Ağaçların gölgesinde yeni bir başlangıç</h2>
+          <p class="pair-b" style="font-family:'Jost',sans-serif">Güneş batarken şehrin ışıkları birer birer yandı. Çarşıdaki küçük kahveci son müşterisine çayını uzatırken gülümsedi; İstanbul’un bu saatlerinde herkes biraz yavaşlar.</p>
+        </div>
+        <footer class="pair-foot">
+          <div>
+            <p class="pair-names"><b>Bodoni Moda</b><span>+</span><b>Jost</b></p>
+            <p class="pair-why">Moda dergisi kontrastı ve Futura benzeri Jost: klasik bir lüks marka dili.</p>
+          </div>
+          <button type="button" class="copy">CSS kopyala</button>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-foot">
+    <p>Fontlar <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>'tan; hepsi açık lisanslı (OFL / Apache) ve ticari kullanıma serbest. Her fontta 12 Türkçe harf tek tek kontrol edildi.</p>
+    <p class="sig">hseyinmax</p>
+  </footer>
+  <script src="../assets/pairs.js"></script>
+</body>
+</html>

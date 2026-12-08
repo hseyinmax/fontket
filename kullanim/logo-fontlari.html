@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo fontları — Türkçe karakter destekli | Fontket</title>
+  <meta name="description" content="Logo fontları: 25 ücretsiz font, hepsi ğ, ş, ı ve İ harflerini destekliyor. Marka adını tek başına taşıyabilecek, karakterli yazı tipleri. Şirket adında Ş veya Ğ varsa bile güvenle kullanabilirsin.">
+  <link rel="canonical" href="logo-fontlari.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700&text=Do%C4%9Fa%20Khve&display=block">
+</head>
+<body data-base="../">
+  <header class="site-head">
+    <a class="wordmark" href="../">Font<span>ket</span></a>
+    <nav>
+      <a href="../">Fontlar</a>
+      <a href="../kullanim/" class="active">Kullanım alanları</a>
+      <a href="../eslestirme/">Eşleştirme</a>
+      <a href="../#favoriler" class="fav-nav">♥ Favoriler <b id="favCount">0</b></a>
+    </nav>
+  </header>
+
+  <section class="c-hero">
+    <div class="c-copy">
+      <nav class="crumbs"><a href="./">Kullanım alanları</a><span>/</span>Logo</nav>
+      <h1>Logo fontları</h1>
+      <p class="lede">Marka adını tek başına taşıyabilecek, karakterli yazı tipleri. Şirket adında Ş veya Ğ varsa bile güvenle kullanabilirsin.</p>
+      <ul class="tips"><li>Logoda tek bir font yeter; harf aralığıyla (letter-spacing) oynayarak ona kimlik kat.</li><li>Küçük boyutta (favicon, profil fotoğrafı) da tanınıyor mu kontrol et.</li><li>Ticari kullanım serbest: buradaki tüm fontlar açık lisanslı.</li></ul>
+    </div>
+    <figure class="poster" style="--fg:#141413;--bg:#f2eee6">
+      <span class="poster-text" style="font-family:'Syne',sans-serif;font-weight:700">Doğa Kahve</span>
+      <figcaption>Editörün seçimi · Syne</figcaption>
+    </figure>
+  </section>
+
+  <section class="toolbar" id="toolbar">
+    <div class="tb-row">
+      <label class="field grow">
+        <span class="sr">Önizleme metni</span>
+        <input id="text" type="text" spellcheck="false" autocomplete="off" value="Doğa Kahve" placeholder="Kendi yazını yaz…">
+      </label>
+      <label class="field size">
+        <span class="mono-label">Boyut <output id="sizeOut">96</output></span>
+        <input id="size" type="range" min="20" max="160" value="96">
+      </label>
+      <div class="swatches" role="radiogroup" aria-label="Renkler">
+        <button type="button" data-fg="#141413" data-bg="#f2eee6" class="on" title="Bu sayfanın renkleri"></button>
+        <button type="button" data-fg="#141413" data-bg="#f2eee6" title="Kâğıt"></button>
+        <button type="button" data-fg="#f2eee6" data-bg="#141413" title="Gece"></button>
+        <button type="button" data-fg="#ffffff" data-bg="#e8452c" title="Vermilyon"></button>
+        <label class="custom" title="Kendi rengin">
+          <input id="fg" type="color" value="#141413" aria-label="Yazı rengi">
+          <input id="bg" type="color" value="#f2eee6" aria-label="Arka plan rengi">
+        </label>
+      </div>
+    </div>
+    <div class="tb-row second">
+      <p class="count" id="count"></p>
+      <div class="find">
+        <input id="search" class="search" type="search" placeholder="Bu listede ara…" autocomplete="off">
+        <select id="sort" aria-label="Sıralama">
+          <option value="pick">Önerilen</option>
+          <option value="pop">Popüler</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <ol class="list" id="list"></ol>
+    <div id="sentinel"></div>
+    <p class="empty" id="empty" hidden>Bu aramayla eşleşen font yok.</p>
+    <nav class="others"><h2>Diğer kullanım alanları</h2><div><a href="youtube-thumbnail-fontlari.html">YouTube thumbnail</a><a href="oyun-fontlari.html">Oyun</a><a href="davetiye-fontlari.html">Davetiye ve düğün</a><a href="sosyal-medya-fontlari.html">Sosyal medya ve el yazısı</a><a href="sunum-ve-kurumsal-fontlar.html">Sunum ve kurumsal</a><a href="kod-fontlari.html">Kod ve terminal</a></div></nav>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="rowTpl">
+    <li class="row">
+      <div class="meta">
+        <h2 class="name"></h2>
+        <p class="sub"></p>
+        <p class="badges"></p>
+      </div>
+      <div class="preview"></div>
+      <div class="actions">
+        <button type="button" class="fav" aria-label="Favorilere ekle">♥</button>
+        <button type="button" class="copy">CSS kopyala</button>
+        <a class="open" target="_blank" rel="noopener">İndir ↗</a>
+      </div>
+    </li>
+  </template>
+
+  <footer class="site-foot">
+    <p>Fontlar <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>'tan; hepsi açık lisanslı (OFL / Apache) ve ticari kullanıma serbest. Her fontta 12 Türkçe harf tek tek kontrol edildi.</p>
+    <p class="sig">hseyinmax</p>
+  </footer>
+  <script>window.FONTKET_PAGE = {"fonts":["Syne","Unbounded","Bricolage Grotesque","Space Grotesk","Righteous","Comfortaa","Sora","Outfit","Lexend","Krona One","Michroma","Josefin Sans","Quicksand","Abril Fatface","Playfair Display","DM Serif Display","Bodoni Moda","Fraunces","Cinzel","Lobster","Pacifico","Kanit","Archivo","Familjen Grotesk","Young Serif"],"text":"Doğa Kahve","fg":"#141413","bg":"#f2eee6","size":96,"weight":700};</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

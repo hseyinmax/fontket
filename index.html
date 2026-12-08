@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fontket — Türkçeyi doğru yazan fontlar</title>
+  <meta name="description" content="ğ, ş, ı ve İ harflerini gerçekten destekleyen ücretsiz fontlar. Kendi yazınla canlı önizle, filtrele, tek tıkla kullan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-head">
+    <a class="wordmark" href="./">Font<span>ket</span></a>
+    <nav>
+      <a href="./" class="active">Fontlar</a>
+      <a href="kullanim/">Kullanım alanları</a>
+      <a href="eslestirme/">Eşleştirme</a>
+      <button id="favNav" class="fav-nav" type="button">♥ Favoriler <b id="favCount">0</b></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Türkçe için font arşivi</p>
+      <h1>Türkçeyi <em>doğru</em> yazan fontlar.</h1>
+      <p class="lede">Her fontun içinde <strong>ğ ş ı İ ç ö ü</strong> harflerinin gerçekten olup olmadığını tek tek kontrol ettik. Bozuk harf, eksik nokta, yamuk kuyruk yok.</p>
+      <dl class="stats">
+        <div><dt id="statTr">—</dt><dd>Türkçe destekli font</dd></div>
+        <div><dt>%100</dt><dd>ücretsiz ve ticari kullanıma açık</dd></div>
+        <div><dt>12</dt><dd>harf kontrolü her fontta</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-glyph" aria-hidden="true">
+      <div id="glyph">Ğş</div>
+      <figcaption id="glyphName">&nbsp;</figcaption>
+    </figure>
+  </section>
+
+  <section class="toolbar" id="toolbar">
+    <div class="tb-row">
+      <label class="field grow">
+        <span class="sr">Önizleme metni</span>
+        <input id="text" type="text" spellcheck="false" autocomplete="off"
+               value="Pijamalı hasta yağız şoföre çabucak güvendi." placeholder="Kendi yazını yaz…">
+      </label>
+      <label class="field size">
+        <span class="mono-label">Boyut <output id="sizeOut">64</output></span>
+        <input id="size" type="range" min="20" max="160" value="64">
+      </label>
+      <div class="swatches" role="radiogroup" aria-label="Renkler">
+        <button type="button" data-fg="#141413" data-bg="#f2eee6" class="on" title="Kâğıt"></button>
+        <button type="button" data-fg="#f2eee6" data-bg="#141413" title="Gece"></button>
+        <button type="button" data-fg="#ffe600" data-bg="#111111" title="Thumbnail"></button>
+        <button type="button" data-fg="#ffffff" data-bg="#e8452c" title="Vermilyon"></button>
+        <label class="custom" title="Kendi rengin">
+          <input id="fg" type="color" value="#141413" aria-label="Yazı rengi">
+          <input id="bg" type="color" value="#f2eee6" aria-label="Arka plan rengi">
+        </label>
+      </div>
+    </div>
+    <div class="tb-row second">
+      <div class="chips" id="cats">
+        <button type="button" data-c="" class="on">Tümü</button>
+        <button type="button" data-c="sans">Sans Serif</button>
+        <button type="button" data-c="serif">Serif</button>
+        <button type="button" data-c="display">Display</button>
+        <button type="button" data-c="handwriting">El yazısı</button>
+        <button type="button" data-c="mono">Monospace</button>
+      </div>
+      <label class="toggle">
+        <input id="trOnly" type="checkbox" checked>
+        <span class="track"></span>
+        <span>Sadece Türkçe ✓</span>
+      </label>
+      <div class="find">
+        <input id="search" class="search" type="search" placeholder="Font ara…" autocomplete="off">
+        <select id="sort" aria-label="Sıralama">
+          <option value="pop">Popüler</option>
+          <option value="az">A–Z</option>
+          <option value="new">En yeni</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <p class="count" id="count"></p>
+    <ol class="list" id="list"></ol>
+    <div id="sentinel"></div>
+    <p class="empty" id="empty" hidden>Bu filtrelerle eşleşen font yok.</p>
+  </main>
+
+  <footer class="site-foot">
+    <p>Fontlar <a href="https://fonts.google.com" target="_blank" rel="noopener">Google Fonts</a>'tan; hepsi açık lisanslı (OFL / Apache). Türkçe kontrolü <span id="updated">—</span> tarihinde yapıldı.</p>
+    <p class="sig">hseyinmax</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <template id="rowTpl">
+    <li class="row">
+      <div class="meta">
+        <h2 class="name"></h2>
+        <p class="sub"></p>
+        <p class="badges"></p>
+      </div>
+      <div class="preview" contenteditable="false"></div>
+      <div class="actions">
+        <button type="button" class="fav" aria-label="Favorilere ekle">♥</button>
+        <button type="button" class="copy">CSS kopyala</button>
+        <a class="open" target="_blank" rel="noopener">İndir ↗</a>
+      </div>
+    </li>
+  </template>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
