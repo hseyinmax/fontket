@@ -129,6 +129,15 @@
     list.appendChild(frag);
   }
 
+  function revealList() {
+    const top = $('#count').getBoundingClientRect().top;
+    if (top > innerHeight * 0.75) {
+      const bar = $('#toolbar');
+      const stuck = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight : 0;
+      scrollTo({ top: scrollY + top - stuck - 12, behavior: 'smooth' });
+    }
+  }
+
   function apply() {
     const q = state.q.trim().toLocaleLowerCase('tr');
     let v = state.all.filter((f) =>
@@ -145,6 +154,15 @@
     list.replaceChildren();
     renderMore();
     $('#count').textContent = `${nf.format(v.length)} font` + (state.favsOnly ? ' · favoriler' : '');
+    if ($('#trMode')) {
+      const base = state.all.filter((f) =>
+        (!state.cat || f.c === state.cat) &&
+        (!state.favsOnly || state.favs.has(f.f)) &&
+        (!q || f.f.toLocaleLowerCase('tr').includes(q) || f.by.toLocaleLowerCase('tr').includes(q)));
+      const yes = base.filter((f) => f.tr).length;
+      const n = { yes, no: base.length - yes, all: base.length };
+      $$('#trMode i').forEach((el) => { el.textContent = nf.format(n[el.dataset.n]); });
+    }
     $('#empty').hidden = v.length > 0;
   }
 
@@ -219,11 +237,13 @@
     $$('#cats button').forEach((x) => x.classList.toggle('on', x === b));
     state.cat = b.dataset.c;
     apply();
+    revealList();
   }));
   $$('#trMode button').forEach((b) => b.addEventListener('click', () => {
     $$('#trMode button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
     state.tr = b.dataset.m;
     apply();
+    revealList();
   }));
   let searchTimer = 0;
   $('#search').addEventListener('input', (e) => {
