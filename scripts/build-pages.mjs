@@ -63,7 +63,7 @@ function layout({ title, description, canonical, body, head = '', script = '', a
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="../assets/style.css">
 ${head}</head>
 <body data-base="../">
@@ -118,9 +118,9 @@ function collectionPage(c) {
       </label>
       <div class="swatches" role="radiogroup" aria-label="Renkler">
         <button type="button" data-fg="${c.fg}" data-bg="${c.bg}" class="on" title="Bu sayfanın renkleri"></button>
-        <button type="button" data-fg="#141413" data-bg="#f2eee6" title="Kâğıt"></button>
-        <button type="button" data-fg="#f2eee6" data-bg="#141413" title="Gece"></button>
-        <button type="button" data-fg="#ffffff" data-bg="#e8452c" title="Vermilyon"></button>
+        <button type="button" data-fg="#1e2a3a" data-bg="#f6f1e9" title="Kâğıt"></button>
+        <button type="button" data-fg="#f6f1e9" data-bg="#1e2a3a" title="Gece"></button>
+        <button type="button" data-fg="#ffffff" data-bg="#8c2a46" title="Bordo"></button>
         <label class="custom" title="Kendi rengin">
           <input id="fg" type="color" value="${c.fg}" aria-label="Yazı rengi">
           <input id="bg" type="color" value="${c.bg}" aria-label="Arka plan rengi">

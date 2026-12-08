@@ -19,7 +19,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -62,13 +62,13 @@
         <input id="size" type="range" min="20" max="160" value="64">
       </label>
       <div class="swatches" role="radiogroup" aria-label="Renkler">
-        <button type="button" data-fg="#141413" data-bg="#f2eee6" class="on" title="Kâğıt"></button>
-        <button type="button" data-fg="#f2eee6" data-bg="#141413" title="Gece"></button>
+        <button type="button" data-fg="#1e2a3a" data-bg="#f6f1e9" class="on" title="Kâğıt"></button>
+        <button type="button" data-fg="#f6f1e9" data-bg="#1e2a3a" title="Gece"></button>
         <button type="button" data-fg="#ffe600" data-bg="#111111" title="Thumbnail"></button>
-        <button type="button" data-fg="#ffffff" data-bg="#e8452c" title="Vermilyon"></button>
+        <button type="button" data-fg="#ffffff" data-bg="#8c2a46" title="Bordo"></button>
         <label class="custom" title="Kendi rengin">
-          <input id="fg" type="color" value="#141413" aria-label="Yazı rengi">
-          <input id="bg" type="color" value="#f2eee6" aria-label="Arka plan rengi">
+          <input id="fg" type="color" value="#1e2a3a" aria-label="Yazı rengi">
+          <input id="bg" type="color" value="#f6f1e9" aria-label="Arka plan rengi">
         </label>
       </div>
     </div>
@@ -81,11 +81,12 @@
         <button type="button" data-c="handwriting">El yazısı</button>
         <button type="button" data-c="mono">Monospace</button>
       </div>
-      <label class="toggle">
-        <input id="trOnly" type="checkbox" checked>
-        <span class="track"></span>
-        <span>Sadece Türkçe ✓</span>
-      </label>
+      <div class="seg" id="trMode" role="radiogroup" aria-label="Türkçe desteği">
+        <span class="seg-label">Türkçe</span>
+        <button type="button" data-m="yes" class="on" aria-pressed="true">Destekli</button>
+        <button type="button" data-m="no" aria-pressed="false">Eksik</button>
+        <button type="button" data-m="all" aria-pressed="false">Hepsi</button>
+      </div>
       <div class="find">
         <input id="search" class="search" type="search" placeholder="Font ara…" autocomplete="off">
         <select id="sort" aria-label="Sıralama">

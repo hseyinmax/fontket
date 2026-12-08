@@ -30,7 +30,7 @@ export default [
       'Ticari kullanım serbest: buradaki tüm fontlar açık lisanslı.'
     ],
     text: 'Doğa Kahve',
-    fg: '#141413', bg: '#f2eee6', size: 96, weight: 700,
+    fg: '#1e2a3a', bg: '#f6f1e9', size: 96, weight: 700,
     fonts: ['Syne', 'Unbounded', 'Bricolage Grotesque', 'Space Grotesk', 'Righteous', 'Comfortaa', 'Sora',
       'Outfit', 'Lexend', 'Krona One', 'Michroma', 'Orbitron', 'Josefin Sans', 'Quicksand', 'Fredoka',
       'Abril Fatface', 'Playfair Display', 'DM Serif Display', 'Bodoni Moda', 'Fraunces', 'Cinzel',
@@ -81,7 +81,7 @@ export default [
       'Bir el yazısı + bir sade font ikilisi çoğu tasarım için yeterli.'
     ],
     text: 'bugün güzel bir gün',
-    fg: '#ffffff', bg: '#e8452c', size: 72, weight: 400,
+    fg: '#ffffff', bg: '#8c2a46', size: 72, weight: 400,
     fonts: ['Caveat', 'Kalam', 'Patrick Hand', 'Permanent Marker', 'Shadows Into Light', 'Gochi Hand',
       'Indie Flower', 'Architects Daughter', 'Amatic SC', 'Caveat Brush', 'Gloria Hallelujah',
       'Covered By Your Grace', 'Reenie Beanie', 'Rock Salt', 'Kaushan Script', 'Satisfy', 'Yellowtail',

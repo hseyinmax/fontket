@@ -17,7 +17,7 @@
 
   const state = {
     all: [], view: [], shown: 0,
-    cat: '', trOnly: !PAGE, q: '', sort: PAGE ? 'pick' : 'pop',
+    cat: '', tr: PAGE ? 'all' : 'yes', q: '', sort: PAGE ? 'pick' : 'pop',
     favsOnly: !PAGE && location.hash === '#favoriler',
     text: $('#text').value,
     favs: new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]'))
@@ -93,7 +93,7 @@
 
     const badges = $('.badges', li);
     const add = (txt, cls) => { const b = document.createElement('span'); b.className = 'badge ' + (cls || ''); b.textContent = txt; badges.appendChild(b); };
-    if (f.tr) add('Türkçe ✓', 'tr'); else add('Türkçe eksik', 'no');
+    if (f.tr) add('Türkçe', 'tr'); else add('Türkçe eksik', 'no');
     if (f.v) add('Değişken');
     add('Ticari serbest');
 
@@ -132,7 +132,7 @@
   function apply() {
     const q = state.q.trim().toLocaleLowerCase('tr');
     let v = state.all.filter((f) =>
-      (!state.trOnly || f.tr) &&
+      (state.tr === 'all' || (state.tr === 'yes') === !!f.tr) &&
       (!state.cat || f.c === state.cat) &&
       (!state.favsOnly || state.favs.has(f.f)) &&
       (!q || f.f.toLocaleLowerCase('tr').includes(q) || f.by.toLocaleLowerCase('tr').includes(q)));
@@ -220,7 +220,11 @@
     state.cat = b.dataset.c;
     apply();
   }));
-  $('#trOnly')?.addEventListener('change', (e) => { state.trOnly = e.target.checked; apply(); });
+  $$('#trMode button').forEach((b) => b.addEventListener('click', () => {
+    $$('#trMode button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    state.tr = b.dataset.m;
+    apply();
+  }));
   let searchTimer = 0;
   $('#search').addEventListener('input', (e) => {
     clearTimeout(searchTimer);
