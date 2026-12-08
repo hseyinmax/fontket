@@ -94,8 +94,8 @@
     const badges = $('.badges', li);
     const add = (txt, cls) => { const b = document.createElement('span'); b.className = 'badge ' + (cls || ''); b.textContent = txt; badges.appendChild(b); };
     if (f.tr) add('Türkçe', 'tr'); else add('Türkçe eksik', 'no');
-    if (f.v) add('Değişken');
-    add('Ticari serbest');
+    if (f.v) add('Değişken', 'ok');
+    add('Ticari serbest', 'ok');
 
     const pv = $('.preview', li);
     pv.dataset.f = f.f;

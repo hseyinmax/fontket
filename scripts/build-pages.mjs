@@ -64,7 +64,7 @@ function layout({ title, description, canonical, body, head = '', script = '', a
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@400;600&display=swap">
-  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <link rel="stylesheet" href="../assets/style.css?v=4">
 ${head}</head>
 <body data-base="../">
   <header class="site-head">
@@ -150,7 +150,7 @@ function collectionPage(c) {
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 ${rowTemplate}`;
   const script = `  <script>window.FONTKET_PAGE = ${JSON.stringify(pageConfig)};</script>
-  <script src="../assets/app.js?v=3"></script>
+  <script src="../assets/app.js?v=4"></script>
 `;
   return layout({
     title: `${c.title} — Türkçe karakter destekli | Fontket`,
@@ -284,7 +284,7 @@ function pairsPage() {
     canonical: 'eslestirme/',
     active: 'pair',
     body,
-    script: '  <script src="../assets/pairs.js?v=3"></script>\n'
+    script: '  <script src="../assets/pairs.js?v=4"></script>\n'
   });
 }
 

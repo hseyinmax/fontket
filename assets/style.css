@@ -182,7 +182,7 @@ main { padding: 0 var(--pad) 80px; }
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .03em;
   padding: 2px 7px; border-radius: 4px; border: 1px solid var(--line); color: var(--ink-2);
 }
-.badge.tr { border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
+.badge.tr, .badge.ok { border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, transparent); }
 .badge.no { border-color: var(--accent); color: var(--accent-ink); }
 
 .preview {
