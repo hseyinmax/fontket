@@ -16,6 +16,8 @@ const byName = new Map(fonts.map((f) => [f.f, f]));
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const famParam = (name) => encodeURIComponent(name).replace(/%20/g, '+');
+// Public address of the site; used for canonical links, social cards and the sitemap.
+export const SITE = 'https://hseyinmax.github.io/fontket/';
 const FALLBACK = { sans: 'sans-serif', serif: 'serif', display: 'serif', handwriting: 'cursive', mono: 'monospace' };
 const nearest = (w, target) => w.reduce((a, b) => (Math.abs(b - target) < Math.abs(a - target) ? b : a), w[0]);
 
@@ -47,7 +49,18 @@ function layout({ title, description, canonical, body, head = '', script = '', a
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <link rel="canonical" href="${canonical}">
+  <link rel="canonical" href="${SITE + canonical}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Fontket">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${SITE + canonical}">
+  <meta property="og:image" content="${SITE}assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -142,7 +155,7 @@ ${rowTemplate}`;
   return layout({
     title: `${c.title} — Türkçe karakter destekli | Fontket`,
     description: `${c.title}: ${c.fonts.length} ücretsiz font, hepsi ğ, ş, ı ve İ harflerini destekliyor. ${c.lede}`,
-    canonical: `${c.slug}.html`,
+    canonical: `kullanim/${c.slug}.html`,
     head: `  <link rel="stylesheet" href="${sampleLink([{ font: pick, weight: c.weight, text: c.text }])}">\n`,
     body, script
   });
@@ -189,7 +202,7 @@ function indexPage() {
   return layout({
     title: 'Kullanım alanına göre fontlar — Fontket',
     description: 'YouTube thumbnail, logo, oyun, davetiye, sosyal medya, sunum ve kod için Türkçe karakter destekli ücretsiz fontlar.',
-    canonical: './',
+    canonical: 'kullanim/',
     head: `  <link rel="stylesheet" href="${sampleLink(collections.map((c) => ({ font: c.pick, weight: c.weight, text: c.short || c.text })))}">\n`,
     body
   });
@@ -268,7 +281,7 @@ function pairsPage() {
   return layout({
     title: 'Font eşleştirme: başlık ve metin fontu ikilileri — Fontket',
     description: `${pairs.length} uyumlu başlık + metin font ikilisi. Türkçe karakter destekli, ücretsiz, canlı önizlemeli ve tek tıkla CSS.`,
-    canonical: './',
+    canonical: 'eslestirme/',
     active: 'pair',
     body,
     script: '  <script src="../assets/pairs.js"></script>\n'
@@ -278,6 +291,15 @@ function pairsPage() {
 fs.mkdirSync(path.join(ROOT, 'eslestirme'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'eslestirme', 'index.html'), pairsPage());
 console.log(`Wrote ${pairs.length} pairs to eslestirme/`);
+
+// ---------- Sitemap ----------
+const today = new Date().toISOString().slice(0, 10);
+const urls = ['', 'kullanim/', ...collections.map((c) => `kullanim/${c.slug}.html`), 'eslestirme/'];
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
+  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+  urls.map((u) => `  <url><loc>${SITE + u}</loc><lastmod>${today}</lastmod></url>`).join('\n') +
+  '\n</urlset>\n');
+console.log(`Wrote sitemap.xml with ${urls.length} URLs`);
 
 fs.mkdirSync(OUT, { recursive: true });
 for (const c of collections) fs.writeFileSync(path.join(OUT, `${c.slug}.html`), collectionPage(c));
